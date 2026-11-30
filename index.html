@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEGANCE HIJABS | Elegance in Every Fold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>ELEGANCE IN EVERY FOLD &nbsp;|&nbsp; FREE SHIPPING ON ORDERS ABOVE ₹1,499</span>
+    <span class="insta-link">
+      <a href="https://instagram.com/the.elegance.hijabs" target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i> @the.elegance.hijabs
+      </a>
+    </span>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header" id="home">
+    <div class="header-container">
+      <!-- Brand Logo matching uploaded EH logo -->
+      <a href="#home" class="brand-logo" aria-label="Elegance Hijabs Home">
+        <svg class="eh-monogram" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D6B572"/>
+              <stop offset="50%" stop-color="#B89146"/>
+              <stop offset="100%" stop-color="#9A742E"/>
+            </linearGradient>
+          </defs>
+          <!-- Letter E -->
+          <path d="M22 18 H68 V28 H36 V54 H60 V64 H36 V92 H68 V102 H22 Z" fill="url(#goldGrad)"/>
+          <!-- Letter H right stem -->
+          <path d="M84 18 H98 V102 H84 Z" fill="url(#goldGrad)"/>
+          <!-- Flowing Hijab Swirl connecting E and H -->
+          <path d="M28 84 C34 52, 74 58, 92 22 C84 54, 48 64, 28 84 Z" fill="url(#goldGrad)"/>
+          <path d="M32 76 C44 48, 72 52, 88 26 C74 44, 46 46, 32 76 Z" fill="#F7F4EF" opacity="0.35"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">ELEGANCE</span>
+          <span class="brand-subtitle">HIJABS</span>
+          <span class="brand-tagline">ELEGANCE IN EVERY FOLD</span>
+        </div>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search hijabs, abayas, inner caps, pins..." autocomplete="off" />
+        <button id="clearSearchBtn" class="clear-search hidden" title="Clear search">&times;</button>
+      </div>
+
+      <!-- Action Icons -->
+      <div class="header-actions">
+        <button class="icon-btn" id="openWishlistBtn" title="Saved / Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="openBagBtn" title="Shopping Bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count" id="bagCount">0</span>
+        </button>
+        <button class="admin-trigger-btn" id="adminLoginOpenBtn">
+          <i class="fa-solid fa-lock"></i> <span id="adminBtnLabel">Admin Login</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-item active" data-filter="all">Home</a></li>
+        <li id="dynamicCategoryNav" class="dynamic-cat-list"></li>
+        <li><a href="#reviewsSection" class="nav-item">Customer Reviews</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero / Featured Product Slider -->
+  <section class="hero-slider-section">
+    <div class="slider-container" id="productSlider">
+      <!-- Slides injected dynamically by script.js -->
+    </div>
+    <button class="slider-arrow prev" id="sliderPrev" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-arrow next" id="sliderNext" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- Status Filter Pills -->
+  <section class="filter-bar-section">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="eyebrow">CURATED MODEST LUXURY</span>
+          <h2 class="section-title">Our Signature Collection</h2>
+        </div>
+        <div class="status-pills" id="statusFilterPills">
+          <button class="status-pill active" data-status="ALL">All Items</button>
+          <button class="status-pill" data-status="Available">Available</button>
+          <button class="status-pill" data-status="New Arrival">New Arrival</button>
+          <button class="status-pill" data-status="Fast Sale">Fast Sale</button>
+          <button class="status-pill" data-status="Limited Stock">Limited Stock</button>
+          <button class="status-pill" data-status="Sold Out">Sold Out</button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs" id="categoryTabs"></div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+      <div id="emptyProductsState" class="empty-state hidden">
+        <i class="fa-solid fa-box-open"></i>
+        <p>No products match your current filter or search.</p>
+        <button class="btn-outline" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section class="reviews-section" id="reviewsSection">
+    <div class="container">
+      <div class="section-header-flex">
+        <div>
+          <span class="eyebrow">VERIFIED BUYERS</span>
+          <h2 class="section-title">Customer Love & Reviews</h2>
+        </div>
+        <button class="btn-primary" id="openReviewModalBtn">
+          <i class="fa-solid fa-star"></i> Write a Review & Upload Photo
+        </button>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>ELEGANCE HIJABS</h3>
+        <p class="footer-tagline">ELEGANCE IN EVERY FOLD</p>
+        <p>Premium hijabs, modest abayas, breathable inner caps, and snag-free accessories crafted for effortless grace.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#productsGrid">Shop Collection</a></li>
+          <li><a href="#reviewsSection">Customer Reviews</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Connect With Us</h4>
+        <p><i class="fa-brands fa-whatsapp"></i> +91 73589 02847 / +91 99426 68249</p>
+        <p><i class="fa-brands fa-instagram"></i> <a href="https://instagram.com/the.elegance.hijabs" target="_blank" rel="noopener">@the.elegance.hijabs</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ELEGANCE HIJABS. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Direct Chat Button -->
+  <a href="https://wa.me/917358902847?text=Assalamu%20Alaikum%20Elegance%20Hijabs!%20I%20would%20like%20to%20enquire%20about%20your%20collection."
+     class="floating-whatsapp" target="_blank" rel="noopener" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ==================== DRAWERS & MODALS ==================== -->
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop hidden" id="bagBackdrop"></div>
+  <aside class="side-drawer hidden" id="bagDrawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Your Shopping Bag</h3>
+      <button class="close-drawer" id="closeBagBtn">&times;</button>
+    </div>
+    <div class="drawer-body" id="bagItemsContainer"></div>
+    <div class="drawer-footer" id="bagCheckoutFormSection">
+      <div class="bag-total-row">
+        <span>Total Amount</span>
+        <strong id="bagTotalAmount">₹0</strong>
+      </div>
+      <div class="checkout-fields">
+        <h4>Delivery Details</h4>
+        <input type="text" id="custName" placeholder="Full Name *" required />
+        <textarea id="custAddress" rows="2" placeholder="Complete Delivery Address (House/Street, City, State) *" required></textarea>
+        <input type="text" id="custPincode" placeholder="6-Digit Pincode *" maxlength="6" required />
+        <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" maxlength="10" required />
+        <label class="wa-number-label">Select Store WhatsApp Number:</label>
+        <select id="storeWaNumber">
+          <option value="917358902847">Primary WhatsApp (+91 73589 02847)</option>
+          <option value="919942668249">Secondary WhatsApp (+91 99426 68249)</option>
+        </select>
+        <button class="btn-whatsapp-order" id="placeWhatsappOrderBtn">
+          <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Wishlist / Saved Drawer -->
+  <div class="drawer-backdrop hidden" id="wishlistBackdrop"></div>
+  <aside class="side-drawer hidden" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-heart"></i> Saved Items</h3>
+      <button class="close-drawer" id="closeWishlistBtn">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Customer Review Modal -->
+  <div class="modal-overlay hidden" id="reviewModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Share Your Review</h3>
+        <button class="close-modal" id="closeReviewModalBtn">&times;</button>
+      </div>
+      <form id="customerReviewForm" class="modal-form">
+        <label>Your Name *</label>
+        <input type="text" id="revName" placeholder="Enter your name" required />
+
+        <label>Product Purchased</label>
+        <input type="text" id="revProduct" placeholder="e.g., Emerald Silk Chiffon Hijab" required />
+
+        <label>Star Rating (1 to 5) *</label>
+        <div class="star-rating-picker" id="starRatingPicker">
+          <i class="fa-solid fa-star active" data-rating="1"></i>
+          <i class="fa-solid fa-star active" data-rating="2"></i>
+          <i class="fa-solid fa-star active" data-rating="3"></i>
+          <i class="fa-solid fa-star active" data-rating="4"></i>
+          <i class="fa-solid fa-star active" data-rating="5"></i>
+        </div>
+        <input type="hidden" id="revRatingValue" value="5" />
+
+        <label>Upload Photo from Gallery (Optional)</label>
+        <label class="gallery-upload-box">
+          <i class="fa-solid fa-camera"></i>
+          <span id="revUploadText">Tap to choose photo from Gallery</span>
+          <input type="file" id="revPhotoInput" accept="image/*" hidden />
+        </label>
+        <img id="revPhotoPreview" class="upload-preview hidden" alt="Review preview" />
+
+        <label>Your Feedback *</label>
+        <textarea id="revComment" rows="3" placeholder="Tell us about fabric quality, drape, and packaging..." required></textarea>
+
+        <button type="submit" class="btn-primary full-width">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Password Login Modal (Masked Password) -->
+  <div class="modal-overlay hidden" id="adminLoginModal">
+    <div class="modal-card small-modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-shield-halved"></i> Admin Verification</h3>
+        <button class="close-modal" id="closeAdminLoginBtn">&times;</button>
+      </div>
+      <form id="adminLoginForm" class="modal-form">
+        <p class="modal-desc">Enter your private admin password to manage store inventory, categories, and sales analytics.</p>
+        <label>Admin Password</label>
+        <input type="password" id="adminPasswordInput" placeholder="••••" autocomplete="new-password" required />
+        <p id="adminLoginError" class="error-text hidden">Incorrect password. Access denied.</p>
+        <button type="submit" class="btn-primary full-width">Unlock Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard & Store Customizer Modal -->
+  <div class="modal-overlay hidden" id="adminDashboardModal">
+    <div class="modal-card admin-dashboard-card">
+      <div class="modal-header">
+        <div>
+          <h3>ELEGANCE HIJABS — Admin Control Center</h3>
+          <span class="admin-sub">Manage Sales Analytics, Categories & Gallery Product Uploads</span>
+        </div>
+        <div class="admin-header-btns">
+          <button class="btn-outline-light" id="adminLogoutBtn">Logout</button>
+          <button class="close-modal" id="closeAdminDashBtn">&times;</button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="salesTab"><i class="fa-solid fa-chart-line"></i> Sales Dashboard</button>
+        <button class="admin-tab" data-tab="productsTab"><i class="fa-solid fa-plus-circle"></i> Add / Manage Products</button>
+        <button class="admin-tab" data-tab="customizeTab"><i class="fa-solid fa-sliders"></i> Customize Categories</button>
+      </div>
+
+      <!-- TAB 1: Sales Dashboard (Strictly Zero-Initialized) -->
+      <div class="admin-tab-content active" id="salesTab">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Today's Sales</span>
+            <h4 class="kpi-value" id="kpiTodaySales">₹0</h4>
+            <span class="kpi-trend">0 orders today</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Sales</span>
+            <h4 class="kpi-value" id="kpiTotalSales">₹0</h4>
+            <span class="kpi-trend">All-time revenue</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Orders</span>
+            <h4 class="kpi-value" id="kpiTotalOrders">0</h4>
+            <span class="kpi-trend">WhatsApp checkouts</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Sales Growth</span>
+            <h4 class="kpi-value" id="kpiSalesGrowth">0%</h4>
+            <span class="kpi-trend">Compared to last month</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-box">
+            <h5>Daily Sales Overview (₹0 Baseline)</h5>
+            <canvas id="dailySalesChart" height="170"></canvas>
+          </div>
+          <div class="chart-box">
+            <h5>Monthly Sales Growth (₹0 Baseline)</h5>
+            <canvas id="monthlySalesChart" height="170"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Add / Manage Products -->
+      <div class="admin-tab-content hidden" id="productsTab">
+        <div class="admin-split">
+          <form id="addProductForm" class="admin-form-box">
+            <h4>Upload New Product</h4>
+            <label>Product Name *</label>
+            <input type="text" id="prodName" placeholder="e.g., Royal Emerald Georgette Hijab" required />
+
+            <div class="form-row-2">
+              <div>
+                <label>Category *</label>
+                <select id="prodCategory" required></select>
+              </div>
+              <div>
+                <label>Price (₹) *</label>
+                <input type="number" id="prodPrice" placeholder="599" min="1" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label>Availability Badge *</label>
+                <select id="prodStatus">
+                  <option value="Available">Available</option>
+                  <option value="New Arrival">New Arrival</option>
+                  <option value="Fast Sale">Fast Sale</option>
+                  <option value="Limited Stock">Limited Stock</option>
+                  <option value="Sold Out">Sold Out</option>
+                </select>
+              </div>
+              <div class="checkbox-align">
+                <label><input type="checkbox" id="prodFeatured" /> Feature in Hero Slider</label>
+              </div>
+            </div>
+
+            <label>Upload Product Photo from Gallery *</label>
+            <label class="gallery-upload-box">
+              <i class="fa-solid fa-images"></i>
+              <span id="prodUploadText">Select Image from Phone / PC Gallery</span>
+              <input type="file" id="prodPhotoInput" accept="image/*" hidden />
+            </label>
+            <img id="prodPhotoPreview" class="upload-preview hidden" alt="Product Preview" />
+
+            <button type="submit" class="btn-primary full-width">Add Product to Store</button>
+          </form>
+
+          <div class="admin-list-box">
+            <h4>Manage Existing Inventory (<span id="adminProdCount">0</span>)</h4>
+            <div class="admin-product-list" id="adminProductList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Customize Store Categories (Show/Remove Abayas, Hijabs, etc.) -->
+      <div class="admin-tab-content hidden" id="customizeTab">
+        <div class="customize-box">
+          <h4>Storefront Categories (Instant Toggle / Remove)</h4>
+          <p class="modal-desc">Out of stock on Abayas or another category? Remove or hide it below and it will immediately disappear from the storefront navigation and catalog.</p>
+          <div id="adminCategoryManager" class="category-manager-list"></div>
+
+          <form id="addCategoryForm" class="add-cat-inline">
+            <input type="text" id="newCategoryName" placeholder="Add new category (e.g., Luxury Brooches)" required />
+            <button type="submit" class="btn-primary">Add Category</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
